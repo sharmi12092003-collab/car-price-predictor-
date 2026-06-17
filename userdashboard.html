@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Car Price Predictor Dashboard</title>
+
+<link rel="stylesheet" href="user-dashboard.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="dashboard">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+
+    <div class="logo">🚗 CarPredict AI</div>
+
+    <ul class="menu">
+        <li onclick="window.location.href='userdashboard.html'">
+            <i class="fas fa-home"></i> Dashboard
+        </li>
+
+        <li onclick="window.location.href='predictor.html'">
+            <i class="fas fa-car"></i> Predict Price
+        </li>
+
+        <li onclick="window.location.href='analytics.html'">
+            <i class="fas fa-chart-line"></i> Analytics
+        </li>
+
+        <li onclick="window.location.href='history.html'">
+            <i class="fas fa-history"></i> History
+        </li>
+
+        <li onclick="window.location.href='saved-cars.html'">
+            <i class="fas fa-heart"></i> Saved Cars
+        </li>
+
+        <li onclick="window.location.href='profile.html'">
+            <i class="fas fa-user"></i> Profile
+        </li>
+    </ul>
+
+    <button type="button"
+        class="logout-btn"
+        onclick="window.location.href='home.html'">
+    <i class="fas fa-sign-out-alt"></i>
+    <span>Logout</span>
+</button>
+
+
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+
+        <div>
+            <h1>Welcome Back 👋</h1>
+            <p>AI Powered Vehicle Price Prediction Platform</p>
+        </div>
+
+        <div class="profile-card" onclick="openProfileModal()">
+            <img id="dashboardProfilePic" src="https://i.pravatar.cc/150?img=12" alt="Profile">
+
+            <div>
+                <h4 id="usernameDisplay">User</h4>
+                <span>Premium Member</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1>Predict Car Prices Using AI</h1>
+            <p>Machine Learning based intelligent vehicle valuation system.</p>
+
+            <button class="hero-btn" onclick="window.location.href='predictor.html'">
+                Start Prediction
+            </button>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://cdn-icons-png.flaticon.com/512/741/741407.png" alt="Car">
+        </div>
+
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <i class="fas fa-database"></i>
+            <h3>Total Predictions</h3>
+            <h1>248</h1>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-bullseye"></i>
+            <h3>Accuracy</h3>
+            <h1>95%</h1>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-car-side"></i>
+            <h3>Cars Analyzed</h3>
+            <h1>120</h1>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-brain"></i>
+            <h3>AI Models</h3>
+            <h1>RF</h1>
+        </div>
+
+    </section>
+<!-- PROFILE MODAL -->
+<div class="modal" id="profileModal">
+    <div class="modal-content">
+
+        <h2>Edit Profile</h2>
+
+        <input type="text" id="newUsername" placeholder="Enter Username">
+
+        <div class="modal-buttons">
+            <button onclick="saveProfile()">Save</button>
+            <button onclick="closeProfileModal()">Cancel</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="user-dashboard.js"></script>
+
+</body>
+</html>

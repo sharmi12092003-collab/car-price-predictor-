@@ -1,0 +1,79 @@
+[
+    {
+        "car": "I20",
+        "year": 2020,
+        "kms_driven": 12300,
+        "price": 298770.0,
+        "status": "Good"
+    },
+    {
+        "car": "fortuner",
+        "year": 2014,
+        "kms_driven": 89500,
+        "price": 591050.0,
+        "status": "Good"
+    },
+    {
+        "car": "baleno",
+        "year": 2018,
+        "kms_driven": 89500,
+        "price": 391050.0,
+        "status": "Good"
+    },
+    {
+        "car": "xuv500",
+        "year": 2013,
+        "kms_driven": 102000,
+        "price": 639800.0,
+        "status": "Good"
+    },
+    {
+        "car": "xuv500",
+        "year": 2013,
+        "kms_driven": 102000,
+        "price": 639800.0,
+        "status": "Good"
+    },
+    {
+        "car": "creta",
+        "year": 2021,
+        "kms_driven": 9800,
+        "price": 249020.0,
+        "status": "Good"
+    },
+    {
+        "car": "jazz",
+        "year": 2019,
+        "kms_driven": 18750,
+        "price": 348125.0,
+        "status": "Good"
+    },
+    {
+        "car": "duster",
+        "year": 2015,
+        "kms_driven": 67200,
+        "price": 543280.0,
+        "status": "Good"
+    },
+    {
+        "car": "duster",
+        "year": 2015,
+        "kms_driven": 67200,
+        "price": 543280.0,
+        "status": "Good"
+    },
+    {
+        "car": "Brezza",
+        "year": 2021,
+        "kms_driven": 8200,
+        "price": 249180.0,
+        "status": "Good"
+    },
+    {
+        "car": "Brezza",
+        "year": 2021,
+        "kms_driven": 8200,
+        "price": 249180.0,
+        "status": "Good"
+    }
+]

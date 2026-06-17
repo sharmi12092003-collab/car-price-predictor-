@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediction History</title>
+
+<link rel="stylesheet" href="history.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1><i class="fas fa-history"></i> Prediction History</h1>
+        <p>Track all your AI car price predictions</p>
+
+        <!-- Dashboard Button -->
+        <a href="userdashboard.html" class="dashboard-btn">
+            <i class="fas fa-gauge"></i> Dashboard
+        </a>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <i class="fas fa-car"></i>
+            <h2 id="totalPredictions">0</h2>
+            <span>Total Predictions</span>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-indian-rupee-sign"></i>
+            <h2 id="avgPrice">₹0</h2>
+            <span>Average Price</span>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-chart-line"></i>
+            <h2 id="highestPrice">₹0</h2>
+            <span>Highest Price</span>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Car Name</th>
+                    <th>Year</th>
+                    <th>Predicted Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTable">
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+<script src="history.js"></script>
+
+</body>
+</html>

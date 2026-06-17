@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saved Cars</title>
+
+<link rel="stylesheet" href="saved-cars.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>AI Car Hub</h2>
+
+    <a href="userdashboard.html"><i class="fas fa-gauge"></i> Dashboard</a>
+    <a href="predictor.html"><i class="fas fa-car"></i> Predict</a>
+    <a href="history.html"><i class="fas fa-clock-rotate-left"></i> History</a>
+    <a class="active" href="saved-cars.html"><i class="fas fa-bookmark"></i> Saved Cars</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="topbar">
+        <h1><i class="fas fa-bookmark"></i> Saved Cars</h1>
+        <p>Your favorite AI predicted cars</p>
+    </div>
+
+    <div class="stats">
+        <div class="card">
+            <i class="fas fa-bookmark"></i>
+            <h2 id="totalSaved">0</h2>
+            <span>Total Saved</span>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-indian-rupee-sign"></i>
+            <h2 id="avgSavedPrice">₹0</h2>
+            <span>Avg Price</span>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-star"></i>
+            <h2 id="topSaved">₹0</h2>
+            <span>Highest Saved</span>
+        </div>
+    </div>
+
+    <div id="carContainer" class="car-container"></div>
+
+</div>
+
+<script src="saved-cars.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Car Price Predictor - Admin Dashboard</title>
+
+<link rel="stylesheet" href="admindashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fas fa-car-side"></i>
+            <h2>AI Predictor</h2>
+        </div>
+
+        <ul class="menu">
+
+            <li class="active"
+                onclick="showSection('dashboardSection',this)">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </li>
+
+            <li onclick="showSection('analyticsSection',this)">
+                <i class="fas fa-chart-line"></i>
+                Analytics
+            </li>
+
+            <li onclick="showSection('historySection',this)">
+                <i class="fas fa-history"></i>
+                History
+            </li>
+
+            <li onclick="showSection('savedCarsSection',this)">
+                <i class="fas fa-heart"></i>
+                Saved Cars
+            </li>
+
+            <li onclick="window.location.href='settings.html'">
+                <i class="fas fa-cogs"></i>
+                Settings
+            </li>
+
+            <li onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div>
+                <h1>🚗 Admin Dashboard</h1>
+                <p>AI Vehicle Valuation Intelligence Platform</p>
+            </div>
+
+            <div class="profile">
+
+                <img src="https://i.pravatar.cc/100" alt="Admin">
+
+                <div>
+                    <h4>Administrator</h4>
+                    <small id="dateTime"></small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboardSection"
+                 class="page-section active-section">
+
+            <!-- KPI CARDS -->
+            <div class="cards">
+
+                <div class="card">
+                    <i class="fas fa-car"></i>
+                    <h2 id="totalPredictions">0</h2>
+                    <p>Total Predictions</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-indian-rupee-sign"></i>
+                    <h2 id="averagePrice">₹0</h2>
+                    <p>Average Price</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-trophy"></i>
+                    <h2 id="highestPrice">₹0</h2>
+                    <p>Highest Price</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-robot"></i>
+                    <h2 id="aiAccuracy">95%</h2>
+                    <p>AI Accuracy</p>
+                </div>
+
+            </div>
+
+            <!-- INSIGHTS -->
+            <div class="insights">
+
+                <div class="insight-card">
+                    <h3>🤖 AI Insights</h3>
+
+                    <ul id="insightsList">
+                        <li>Loading Insights...</li>
+                    </ul>
+                </div>
+
+                <div class="insight-card">
+
+                    <h3>🟢 System Health</h3>
+
+                    <div class="health">
+                        <span>Backend API</span>
+                        <span class="online">Online</span>
+                    </div>
+
+                    <div class="health">
+                        <span>Database</span>
+                        <span class="online">Connected</span>
+                    </div>
+
+                    <div class="health">
+                        <span>ML Model</span>
+                        <span class="online">Running</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RECENT ACTIVITY -->
+            <div class="activity">
+
+                <div class="section-header">
+                    <h2>🔔 Recent Activity</h2>
+                </div>
+
+                <div id="activityFeed"></div>
+
+            </div>
+
+        </section>
+```html
+<!-- ANALYTICS SECTION -->
+<section id="analyticsSection"
+         class="page-section">
+
+    <!-- TOP ANALYTICS -->
+
+    <div class="analytics-grid">
+
+        <!-- ACCURACY CHART -->
+
+        <div class="chart-box">
+
+            <div class="section-header">
+                <h3>📊 Model Accuracy</h3>
+            </div>
+
+            <canvas id="accuracyChart"></canvas>
+
+        </div>
+
+        <!-- TOP PREDICTED CARS -->
+
+        <div class="chart-box">
+
+            <div class="section-header">
+                <h3>🏆 Top Predicted Cars</h3>
+            </div>
+
+            <div id="topCars">
+
+                <div class="top-car">
+                    <span>Hyundai Creta</span>
+                    <span>₹6,40,000</span>
+                </div>
+
+                <div class="top-car">
+                    <span>Honda City</span>
+                    <span>₹5,90,000</span>
+                </div>
+
+                <div class="top-car">
+                    <span>Maruti Swift</span>
+                    <span>₹5,40,000</span>
+                </div>
+
+            </div>
+
+            <div class="quick-actions">
+
+                <button onclick="refreshDashboard()">
+                    Refresh
+                </button>
+
+                <button onclick="exportData()">
+                    Export
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ALGORITHM COMPARISON -->
+
+    <div class="algorithm-section">
+
+        <h2>🤖 ML Algorithm Comparison</h2>
+
+        <div class="algorithm-grid">
+
+            <div class="algo-card best">
+
+                <h3>🏆 Random Forest</h3>
+
+                <h1>95%</h1>
+
+                <p>Best Performance</p>
+
+                <ul>
+                    <li>✔ High Accuracy</li>
+                    <li>✔ Handles Large Data</li>
+                    <li>✔ Less Overfitting</li>
+                    <li>✔ Best Prediction Results</li>
+                </ul>
+
+            </div>
+
+            <div class="algo-card medium">
+
+                <h3>⚡ Decision Tree</h3>
+
+                <h1>88%</h1>
+
+                <p>Medium Performance</p>
+
+                <ul>
+                    <li>✔ Easy to Understand</li>
+                    <li>✔ Fast Training</li>
+                    <li>❌ Overfitting Issues</li>
+                    <li>❌ Less Accurate</li>
+                </ul>
+
+            </div>
+
+            <div class="algo-card poor">
+
+                <h3>📉 Linear Regression</h3>
+
+                <h1>79%</h1>
+
+                <p>Poor Performance</p>
+
+                <ul>
+                    <li>✔ Simple Model</li>
+                    <li>✔ Fast Prediction</li>
+                    <li>❌ Cannot Handle Complex Data</li>
+                    <li>❌ Lower Accuracy</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- WHY RANDOM FOREST -->
+
+    <div class="chart-box"
+         style="margin-top:25px;">
+
+        <h2>📚 Why Random Forest Is Best?</h2>
+
+        <br>
+
+        <p>
+            Random Forest achieved the highest accuracy
+            among all tested algorithms. It combines
+            multiple decision trees and produces more
+            reliable predictions by reducing overfitting.
+            The model performs exceptionally well on
+            large car datasets and captures complex
+            relationships between features such as
+            year, fuel type, transmission and kilometers
+            driven.
+        </p>
+
+        <br>
+
+        <div class="winner-box">
+
+            🏆 Selected Production Model :
+
+            <strong>
+                Random Forest Regressor
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- HISTORY SECTION -->
+        <section id="historySection"
+                 class="page-section">
+
+            <div class="table-section">
+
+                <div class="section-header">
+                    <h2>📜 Prediction History</h2>
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Car</th>
+                            <th>Year</th>
+                            <th>Predicted Price</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- SAVED CARS SECTION -->
+        <section id="savedCarsSection"
+                 class="page-section">
+
+            <div class="saved-section">
+
+                <div class="section-header">
+                    <h2>❤️ Saved Cars</h2>
+                </div>
+
+                <div id="savedCarsContainer"
+                     class="saved-grid">
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="admindashboard.js"></script>
+
+</body>
+</html>

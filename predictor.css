@@ -1,0 +1,192 @@
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Poppins', sans-serif;
+}
+
+body {
+background: #0f172a;
+color: white;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* BACKGROUND EFFECT */
+.bg {
+position: fixed;
+width: 100%;
+height: 100%;
+background:
+radial-gradient(circle at 20% 20%, #2563eb, transparent 40%),
+radial-gradient(circle at 80% 30%, #06b6d4, transparent 40%),
+radial-gradient(circle at 50% 80%, #8b5cf6, transparent 40%);
+filter: blur(90px);
+opacity: .5;
+z-index: -1;
+}
+
+/* CONTAINER */
+.container {
+max-width: 1200px;
+margin: auto;
+padding: 30px;
+}
+
+/* HEADER */
+.header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 30px;
+}
+
+/* INPUT GRID */
+.form-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 15px;
+margin-top: 20px;
+}
+
+.form-grid input,
+.form-grid select {
+padding: 14px;
+border: none;
+border-radius: 12px;
+background: #1e293b;
+color: white;
+}
+
+/* PREDICT BUTTON */
+.predict-btn {
+width: 100%;
+padding: 15px;
+margin-top: 20px;
+border: none;
+border-radius: 12px;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+background: linear-gradient(135deg, #2563eb, #06b6d4);
+color: white;
+transition: 0.3s;
+}
+
+.predict-btn:hover {
+transform: scale(1.03);
+}
+
+/* RESULT */
+.result-card {
+text-align: center;
+background: rgba(255,255,255,.06);
+backdrop-filter: blur(20px);
+padding: 30px;
+border-radius: 25px;
+margin-bottom: 25px;
+}
+
+.price {
+font-size: 55px;
+font-weight: 700;
+color: #22c55e;
+margin: 20px 0;
+}
+
+/* =========================
+   SAVE BUTTON (PREMIUM STYLE)
+========================= */
+.save-btn {
+margin-top: 20px;
+padding: 14px 28px;
+border: none;
+border-radius: 50px;
+background: linear-gradient(135deg, #ff416c, #ff4b2b);
+color: white;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+box-shadow: 0 8px 25px rgba(255, 65, 108, 0.4);
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+/* HOVER */
+.save-btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 30px rgba(255, 65, 108, 0.6);
+}
+
+/* CLICK */
+.save-btn:active {
+transform: scale(0.95);
+}
+
+/* GLOW EFFECT */
+.save-btn::after {
+content: "";
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: rgba(255,255,255,0.2);
+transform: skewX(-20deg);
+transition: 0.5s;
+}
+
+.save-btn:hover::after {
+left: 120%;
+}
+
+/* =========================
+   SAVE MESSAGE POPUP
+========================= */
+.saved-message {
+display: none;
+position: fixed;
+bottom: 20px;
+right: 20px;
+background: linear-gradient(135deg, #10b981, #22c55e);
+color: white;
+padding: 14px 20px;
+border-radius: 10px;
+font-weight: bold;
+box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+animation: fadeIn 0.3s ease;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(10px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+.form-grid {
+grid-template-columns: 1fr;
+}
+
+.header {
+flex-direction: column;
+gap: 15px;
+}
+
+.price {
+font-size: 38px;
+}
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Car Price Predictor</title>
+
+<link rel="stylesheet" href="predictor.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+
+<div class="header">
+
+<h1>🚗 AI Car Price Predictor</h1>
+
+<button onclick="window.location.href='userdashboard.html'">
+← Dashboard
+</button>
+
+</div>
+
+<div class="predictor-card">
+
+<h2>Vehicle Details</h2>
+
+<div class="form-grid">
+
+<input
+type="text"
+id="carName"
+placeholder="Car Name">
+
+<input
+type="text"
+id="brand"
+placeholder="Brand">
+
+<input
+type="number"
+id="year"
+placeholder="Manufacturing Year">
+
+<input
+type="number"
+id="presentPrice"
+placeholder="Present Price (Lakhs)">
+
+<input
+type="number"
+id="kmsDriven"
+placeholder="KMs Driven">
+
+<select id="fuelType">
+
+<option value="Petrol">Petrol</option>
+<option value="Diesel">Diesel</option>
+<option value="CNG">CNG</option>
+
+</select>
+
+<select id="transmission">
+
+<option value="Manual">Manual</option>
+<option value="Automatic">Automatic</option>
+
+</select>
+
+<select id="owner">
+
+<option>First Owner</option>
+<option>Second Owner</option>
+<option>Third Owner</option>
+
+</select>
+
+</div>
+
+<button
+class="predict-btn"
+onclick="predictPrice()">
+
+Predict Price
+
+</button>
+
+</div>
+
+<div class="result-card">
+
+<h2>Prediction Result</h2>
+
+<div id="predictedPrice" class="price">
+
+₹ 0
+
+</div>
+
+<div id="confidence" class="confidence">
+
+AI Confidence : 0%
+
+</div>
+
+<div id="marketTrend" class="trend">
+
+Market Trend : --
+
+</div>
+
+<div id="resaleScore" class="score">
+
+Resale Score : 0/100
+
+</div>
+<button class="save-btn" onclick="predictPrice()">
+    ❤️ Save Car
+</button>
+<div id="savedMessage" class="saved-message">
+    Cars Saved 🚗❤️
+</div>
+<script src="predictor.js"></script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Car Analytics Dashboard</title>
+
+<link rel="stylesheet" href="analytics.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>🚗 CarPredict AI</h2>
+
+        <nav>
+            <a href="userdashboard.html">Dashboard</a>
+            <a href="predictor.html">Predict</a>
+            <a class="active" href="analytics.html">Analytics</a>
+            <a href="history.html">History</a>
+            <a href="saved-cars.html">Saved Cars</a>
+        </nav>
+
+        <button onclick="window.location.href='home.html'">
+            Logout
+        </button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <h1>Analytics Dashboard</h1>
+        <p>AI Model Performance Overview</p>
+
+        <!-- CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Predictions</h3>
+                <h2 id="totalPredictions">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Average Price</h3>
+                <h2 id="avgPrice">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Highest Price</h3>
+                <h2 id="highestPrice">₹0</h2>
+            </div>
+
+            <div class="card highlight">
+                <h3>AI Accuracy</h3>
+                <h2 id="aiAccuracy">0%</h2>
+            </div>
+
+        </div>
+
+        <!-- CHART -->
+        <div class="chart-box">
+            <h3>Model Performance Comparison</h3>
+            <canvas id="modelChart"></canvas>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-box">
+            <h3>Recent Predictions</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Car</th>
+                        <th>Year</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTable"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+</div>
+
+<script src="analytics.js"></script>
+</body>
+</html>
